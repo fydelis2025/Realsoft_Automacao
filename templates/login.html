@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Realsoft - RETAGUARDA</title>
+
+<!-- ===================================================================== -->
+<!-- 1. RESPONSIVIDADE E EXPERIÊNCIA MOBILE / WEB APP                      -->
+<!-- ===================================================================== -->
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#1e272e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RealSoft PDV">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+
+<!-- ===================================================================== -->
+<!-- 2. SEO COMERCIAL (BUSCADORES E IDENTIFICAÇÃO DO SISTEMA)              -->
+<!-- ===================================================================== -->
+<title>RealSoft Automação | Sistema PDV, Comandas, Estoque e NFC-e</title>
+<meta name="description" content="Sistema completo de frente de caixa (PDV), controle de mesas, cozinha em tempo real, estoque e gestão fiscal NFC-e para restaurantes, lanchonetes e delivery. Teste grátis por 30 dias.">
+<meta name="keywords" content="sistema pdv, frente de caixa, controle de mesas, comanda digital, sistema para restaurante, lanchonete, delivery, nfc-e bahia, controle de estoque, realsoft">
+<meta name="author" content="RealSoft Automação Comercial">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://realsoft-automacao.fly.dev/">
+
+<!-- ===================================================================== -->
+<!-- 3. OPEN GRAPH (CARTÃO VISUAL NO WHATSAPP, INSTAGRAM E FACEBOOK)       -->
+<!-- ===================================================================== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RealSoft Automação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="RealSoft PDV — Gestão Completa para Restaurantes, Lanchonetes e Delivery">
+<meta property="og:description" content="Venda rápido no balcão ou mesas, controle seu estoque automaticamente e gerencie seu financeiro de qualquer lugar. Libere 30 dias de teste agora!">
+<meta property="og:url" content="https://realsoft-automacao.fly.dev/cadastro">
+<!-- Dica: Salve uma imagem 1200x630px em static/img/banner-social.png para aparecer no WhatsApp -->
+<meta property="og:image" content="https://realsoft-automacao.fly.dev/static/img/banner-social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- ===================================================================== -->
+<!-- 4. TWITTER / X CARDS                                                  -->
+<!-- ===================================================================== -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RealSoft PDV — Sistema Comercial para Food Service e Varejo">
+<meta name="twitter:description" content="Frente de caixa rápido, controle de estoque integrado e padrão fiscal NFC-e. Teste grátis por 30 dias.">
+<meta name="twitter:image" content="https://realsoft-automacao.fly.dev/static/img/banner-social.png">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+
+</head>
+<body style="display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #1e272e;">
+    
+    <div class="chart-box" style="width: 100%; max-width: 400px; height: auto; padding: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border-top: 4px solid #0984e3;">
+        
+        <div style="text-align: center; margin-bottom: 25px;">
+            <h2 style="color: #2f3640; font-size: 22px; margin-bottom: 5px;">🍕 REALSOFT SYSTEM</h2>
+            <p style="color: #636e72; font-size: 14px;">Faça login para acessar o sistema</p>
+        </div>
+
+        {% if erro %}
+        <div class="erro" style="margin-bottom: 15px; font-size: 14px; text-align: center;">
+            {{ erro }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            <label style="color: #2f3640; font-weight: 600; font-size: 13px;">Usuário</label>
+            <input type="text" name="nome_usuario" placeholder="Ex: admin" required style="margin-bottom: 15px;">
+            
+            <label style="color: #2f3640; font-weight: 600; font-size: 13px;">Senha</label>
+            <input type="password" name="senha" placeholder="Sua senha" required style="margin-bottom: 20px;">
+            
+            <button class="btn-roxo" style="width: 100%; padding: 12px; font-size: 15px;">Entrar no Sistema</button>
+        </form>
+        
+        <div style="margin-top: 15px; text-align: center;">
+    		<a href="/cadastro" style="color: #00b894; font-weight: bold; text-decoration: none; font-size: 14px;">
+        ✨ Não tem conta? Teste grátis por 30 dias!
+    		</a>
+	</div>
+
+        <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #dfe6e9; text-align: center;">
+            <p style="color: #b2bec3; font-size: 12px; margin: 0;">
+                Acesso padrão inicial:<br>
+                Usuário: <strong style="color: #2f3640;">admin</strong> | Senha: <strong style="color: #2f3640;">admin123</strong>
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

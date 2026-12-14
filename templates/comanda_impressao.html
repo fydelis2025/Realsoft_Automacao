@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comanda – Mesa {{ num_mesa }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+<style>
+    body { background: #fff; padding: 20px; }
+    .comanda-box { max-width: 400px; margin: 0 auto; background: #fff; color: #2f3640; padding: 20px; border: 1px dashed #b2bec3; border-radius: 8px; }
+    .comanda-box h2 { text-align: center; color: #2f3640; font-size: 18px; margin-bottom: 10px; }
+    .item-row { display: flex; justify-content: space-between; margin: 8px 0; font-size: 14px; }
+    .total-box { font-size: 18px; font-weight: bold; text-align: right; margin-top: 15px; border-top: 2px solid #2f3640; padding-top: 10px; }
+    @media print {
+        .btn-imprimir { display: none !important; }
+        body { padding: 0; }
+        .comanda-box { border: none; }
+    }
+</style>
+</head>
+<body>
+    <div class="comanda-box">
+        <h2>🍕 Realsoft - RETAGUARDA</h2>
+        <h2 style="margin-bottom: 15px;">🧾 COMANDA – MESA {{ num_mesa }}</h2>
+        <hr style="border: 0; border-top: 1px solid #dfe6e9; margin-bottom: 10px;">
+        
+        {% for p in pedidos %}
+        <div class="item-row">
+            <span>{{ p.quantidade }}x {{ p.item }}</span>
+            <span>R$ {{ "%.2f"|format(p.preco * p.quantidade) }}</span>
+        </div>
+        {% else %}
+        <p style="text-align: center; color: #b2bec3; font-size: 13px;">Nenhum item lançado nesta mesa.</p>
+        {% endfor %}
+        
+        <div class="total-box">
+            VALOR TOTAL: R$ {{ "%.2f"|format(valor_total) }}
+        </div>
+
+        <button class="btn-roxo btn-imprimir" style="margin-top: 20px;" onclick="window.print()">🖨️ Imprimir Comanda</button>
+    </div>
+</body>
+</html>
