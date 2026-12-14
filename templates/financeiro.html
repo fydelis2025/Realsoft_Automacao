@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financeiro</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+    <div class="dash-container">
+        <div class="dash-topbar">
+            <div class="brand">🍕 ON-RESTO SYSTEM</div>
+            <div class="dash-info">
+                <span>👤 Administrador</span>
+                <a href="/sair" class="btn-sair">Sair 🚪</a>
+            </div>
+        </div>
+
+        <div class="dash-content">
+            <div class="sidebar-menu">
+                <a href="/">📊 Dashboard Principal</a>
+                <a href="/garcom">👨‍💼 Caixa / Garçom</a>
+                <a href="/cozinha">👩‍🍳 Cozinha / Bar</a>
+                <a href="/financeiro" class="active">💰 Financeiro</a>
+                <a href="/estoque">📦 Estoque</a>
+                <a href="/cadastro_mesas">🪑 Mesas</a>
+                <a href="/cadastro_clientes">👤 Clientes</a>
+                <a href="/cadastro_usuarios">👥 Usuários</a>
+            </div>
+
+            <div class="main-dashboard-area">
+                <h2>💰 CONTROLE FINANCEIRO – Pagar / Receber</h2>
+                <div class="chart-box" style="height: auto; margin-bottom: 20px;">
+                    <h3 style="color: #0984e3; margin-bottom: 5px;">Saldo Previsto em Caixa</h3>
+                    <p style="font-size: 24px; font-weight: bold; color: #00b894;">R$ {{ "%.2f"|format(saldo) }}</p>
+                </div>
+
+                <div class="table-box" style="margin-bottom: 25px;">
+                    <h3>➕ Adicionar Nova Conta</h3>
+                    <form method="POST">
+                        <label>Tipo</label>
+                        <select name="tipo" required>
+                            <option value="receber">Conta a Receber</option>
+                            <option value="pagar">Conta a Pagar</option>
+                        </select>
+                        <label>Descrição</label>
+                        <input type="text" name="descricao" placeholder="Ex: Fornecedor de Bebidas" required>
+                        <label>Valor R$</label>
+                        <input type="number" step="0.01" name="valor" required>
+                        <label>Vencimento</label>
+                        <input type="date" name="vencimento" required>
+                        <button class="btn-roxo">Adicionar Lançamento</button>
+                    </form>
+                </div>
+
+                <div class="table-box">
+                    <h3>📋 Lançamentos Registrados</h3>
+                    <table>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Descrição</th>
+                            <th>Valor</th>
+                            <th>Vencimento</th>
+                            <th>Status</th>
+                            <th>Ação</th>
+                        </tr>
+                        {% for f in financeiro %}
+                        <tr>
+                            <td>{{ f.tipo }}</td>
+                            <td>{{ f.descricao }}</td>
+                            <td>R$ {{ "%.2f"|format(f.valor) }}</td>
+                            <td>{{ f.vencimento }}</td>
+                            <td>{{ f.status }}</td>
+                            <td>
+                                {% if f.status != 'Pago' %}
+                                <a href="/status_financeiro/{{ f.id }}/Pago" style="color:#00b894; font-weight: bold;">Marcar Pago</a>
+                                {% else %}
+                                <span style="color: #888;">Quitado</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

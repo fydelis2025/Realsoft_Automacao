@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Administrador</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+    <div class="glass-main">
+        <div class="top-bar">
+            <span></span>
+            <a href="/sair">🚪 Sair</a>
+        </div>
+        <h1>🍕🥩 PAINEL ADMINISTRADOR</h1>
+        <div class="grid">
+            <a class="link-btn" href="/vendas">📊 Painel de Vendas</a>
+            <a class="link-btn" href="/cadastro_usuarios">👥 Cadastrar Usuários</a>
+            <a class="link-btn" href="/garcom">👨‍💼 Painel Garçom / Caixa</a>
+            <a class="link-btn" href="/cozinha">👩‍🍳 Painel Cozinha / Bar</a>
+            <a class="link-btn" href="/cadastro_mesas">🪑 Cadastro de Mesas</a>
+            <a class="link-btn" href="/cadastro_clientes">👤 Cadastro de Clientes</a>
+            <a class="link-btn" href="/financeiro">💰 Financeiro</a>
+            <a class="link-btn" href="/estoque">📦 Controle de Estoque</a>
+        </div>
+    </div>
+</body>
+</html>

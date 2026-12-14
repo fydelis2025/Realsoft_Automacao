@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de Usuários</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+    <div class="dash-container">
+        <!-- Topo Comercial -->
+        <div class="dash-topbar">
+            <div class="brand">🍕 ON-RESTO SYSTEM</div>
+            <div class="dash-info">
+                <span>👤 Administrador</span>
+                <a href="/sair" class="btn-sair">Sair 🚪</a>
+            </div>
+        </div>
+
+        <div class="dash-content">
+            <!-- Menu Lateral -->
+            <div class="sidebar-menu">
+                <a href="/">📊 Dashboard Principal</a>
+                <a href="/garcom">👨‍💼 Caixa / Garçom</a>
+                <a href="/cozinha">👩‍🍳 Cozinha / Bar</a>
+                <a href="/financeiro">💰 Financeiro</a>
+                <a href="/estoque">📦 Estoque</a>
+                <a href="/cadastro_mesas">🪑 Mesas</a>
+                <a href="/cadastro_clientes">👤 Clientes</a>
+                <a href="/cadastro_usuarios" class="active">👥 Usuários</a>
+            </div>
+
+            <!-- Área Principal -->
+            <div class="main-dashboard-area">
+                <h2>👥 CADASTRO DE USUÁRIOS E PERMISSÕES</h2>
+                
+                <div class="table-box" style="margin-bottom: 25px; max-width: 600px;">
+                    <h3>➕ Novo Usuário</h3>
+                    <form method="POST">
+                        <label>Nome de Usuário</label>
+                        <input type="text" name="nome_usuario" placeholder="Ex: maria_garcom" required>
+                        
+                        <label>Senha</label>
+                        <input type="password" name="senha" placeholder="Crie uma senha segura" required>
+                        
+                        <label>Perfil / Nível de Acesso</label>
+                        <select name="perfil" required>
+                            <option value="admin">🔑 Administrador — Acesso completo</option>
+                            <option value="garcom">🧑‍💼 Garçom — Mesas e Caixa</option>
+                            <option value="cozinha">👩‍🍳 Cozinha — Apenas pedidos</option>
+                        </select>
+                        
+                        <button class="btn-roxo">Cadastrar Usuário</button>
+                    </form>
+                </div>
+
+                <div class="table-box">
+                    <h3>📋 Usuários Cadastrados</h3>
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuário</th>
+                            <th>Perfil</th>
+                            <th>Ação</th>
+                        </tr>
+                        {% for u in usuarios %}
+                        <tr>
+                            <td>{{ u.id }}</td>
+                            <td>{{ u.nome_usuario }}</td>
+                            <td>
+                                {% if u.perfil == 'admin' %}🔑 Administrador
+                                {% elif u.perfil == 'garcom' %}🧑‍💼 Garçom
+                                {% else %}👩‍🍳 Cozinha{% endif %}
+                            </td>
+                            <td>
+                                {% if u.nome_usuario != 'admin' %}
+                                <a href="/excluir_usuario/{{ u.id }}" style="color: #d63031; font-weight: bold;" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</a>
+                                {% else %}
+                                <span style="color: #b2bec3;">Padrão (Sistema)</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

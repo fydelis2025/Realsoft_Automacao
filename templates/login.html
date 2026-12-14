@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - ON-RESTO SYSTEM</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body style="display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #1e272e;">
+    
+    <div class="chart-box" style="width: 100%; max-width: 400px; height: auto; padding: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border-top: 4px solid #0984e3;">
+        
+        <div style="text-align: center; margin-bottom: 25px;">
+            <h2 style="color: #2f3640; font-size: 22px; margin-bottom: 5px;">🍕 REALSOFT SYSTEM</h2>
+            <p style="color: #636e72; font-size: 14px;">Faça login para acessar o sistema</p>
+        </div>
+
+        {% if erro %}
+        <div class="erro" style="margin-bottom: 15px; font-size: 14px; text-align: center;">
+            {{ erro }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            <label style="color: #2f3640; font-weight: 600; font-size: 13px;">Usuário</label>
+            <input type="text" name="nome_usuario" placeholder="Ex: admin" required style="margin-bottom: 15px;">
+            
+            <label style="color: #2f3640; font-weight: 600; font-size: 13px;">Senha</label>
+            <input type="password" name="senha" placeholder="Sua senha" required style="margin-bottom: 20px;">
+            
+            <button class="btn-roxo" style="width: 100%; padding: 12px; font-size: 15px;">Entrar no Sistema</button>
+        </form>
+        
+        <div style="margin-top: 15px; text-align: center;">
+    		<a href="/cadastro" style="color: #00b894; font-weight: bold; text-decoration: none; font-size: 14px;">
+        ✨ Não tem conta? Teste grátis por 30 dias!
+    		</a>
+	</div>
+
+        <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #dfe6e9; text-align: center;">
+            <p style="color: #b2bec3; font-size: 12px; margin: 0;">
+                Acesso padrão inicial:<br>
+                Usuário: <strong style="color: #2f3640;">admin</strong> | Senha: <strong style="color: #2f3640;">admin123</strong>
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>
