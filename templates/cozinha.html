@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cozinha / Bar</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+    <div class="dash-container">
+        <div class="dash-topbar">
+            <div class="brand">🍕 Realsoft - RETAGUARDA</div>
+            <div class="dash-info">
+                <span>👩‍🍳 Cozinha & Bar</span>
+                <a href="/sair" class="btn-sair">Sair 🚪</a>
+            </div>
+        </div>
+
+        <div class="dash-content">
+            <div class="sidebar-menu">
+                <a href="/">📊 Dashboard Principal</a>
+                <a href="/garcom">👨‍💼 Caixa / Garçom</a>
+                <a href="/cozinha" class="active">👩‍🍳 Cozinha / Bar</a>
+                <a href="/financeiro">💰 Financeiro</a>
+                <a href="/estoque">📦 Estoque</a>
+            </div>
+
+            <div class="main-dashboard-area">
+                <h2>👩‍🍳 PEDIDOS EM ANDAMENTO (COZINHA / BAR)</h2>
+                <div class="grid" id="listaPedidos" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+const evtCozinha = new EventSource("/stream_cozinha");
+evtCozinha.onmessage = function(e){
+    const pedidos = JSON.parse(e.data);
+    let html = "";
+    if(pedidos.length === 0){
+        html = `<p style="color: #636e72;">Nenhum pedido pendente no momento.</p>`;
+    }
+    for(const p of pedidos){
+        html += `
+        <div class="chart-box" style="height: auto;">
+            <h3 style="color: #0984e3;">Mesa ${p.numero}</h3>
+            <p style="color: #2d3436; font-size: 16px; margin: 8px 0;"><strong>${p.quantidade}x</strong> ${p.item}</p>
+            <p style="color: #636e72; margin-bottom: 15px;">Status atual: <span style="font-weight: bold; color: #d63031;">${p.status}</span></p>
+            <div style="display: flex; gap: 6px;">
+                <button class="btn-roxo" style="background: #fdcb6e; color: #2d3436; font-size: 13px;" onclick="mudarStatus(${p.id},'Preparando')">Preparando</button>
+                <button class="btn-roxo" style="background: #0984e3; font-size: 13px;" onclick="mudarStatus(${p.id},'Pronto')">Pronto</button>
+                <button class="btn-roxo" style="background: #00b894; font-size: 13px;" onclick="mudarStatus(${p.id},'Entregue')">Entregue</button>
+            </div>
+        </div>
+        `;
+    }
+    document.getElementById("listaPedidos").innerHTML = html;
+}
+function mudarStatus(id, status){
+    fetch("/alterar_status/" + id + "/" + status).then(() => {});
+}
+</script>
+</body>
+</html>
